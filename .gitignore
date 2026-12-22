@@ -1,0 +1,7 @@
+# Downloaded by get_data.py
+data/
+# Written by run_local.py
+results/
+__pycache__/
+.venv/
+.env
