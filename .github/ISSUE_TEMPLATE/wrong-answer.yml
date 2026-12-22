@@ -1,0 +1,39 @@
+name: Wrong answer / Respuesta equivocada / Resposta errada
+description: An item whose correct answer is wrong, outdated or can be defended both ways
+title: "[Wrong answer] "
+body:
+  - type: markdown
+    attributes:
+      value: Write in Spanish, English or Portuguese. / Escribe en español, inglés o portugués. / Escreva em espanhol, inglês ou português.
+  - type: input
+    id: item
+    attributes:
+      label: Item number / Número de la pregunta / Número da pergunta
+      placeholder: origin-012
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong? / ¿Qué está mal? / O que está errado?
+      options:
+        - The answer is wrong / La respuesta es incorrecta / A resposta está errada
+        - Two answers can be defended / Se pueden defender dos respuestas / Duas respostas são defensáveis
+        - The question is unclear / La pregunta no es clara / A pergunta não é clara
+        - Other / Otro / Outro
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What should it say, and why? / ¿Qué debería decir y por qué? / O que deveria dizer e por quê?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source / Fuente / Fonte
+      description: A link that does not come from Space Journey. / Un enlace que no sea de Space Journey. / Um link que não seja da Space Journey.
+      placeholder: https://
+    validations:
+      required: true

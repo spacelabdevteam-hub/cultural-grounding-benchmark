@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it as below."
+type: dataset
+title: "Cultural Grounding Benchmark"
+abstract: "A set of 380 questions in Spanish, English and Portuguese that tests whether AI models know where music artists come from, cite the records they are given, and notice heritage stops placed in the wrong city."
+authors:
+  - family-names: "Duque Romero"
+    given-names: "Daniel Adolfo"
+    affiliation: "Space Journey"
+  - name: "Space Journey"
+    website: "https://spacejourney.app"
+version: "0.1.0"
+date-released: "2026-12-22"
+license: CC-BY-4.0
+url: "https://huggingface.co/datasets/spacejourney/cultural-grounding-benchmark"
+repository-code: "https://github.com/spacelabdevteam-hub/cultural-grounding-benchmark"
+keywords:
+  - "llm evaluation"
+  - "benchmark"
+  - "cultural heritage"
+  - "music"
+  - "tourism"
+  - "source citation"
+  - "grounding"
+  - "hallucination"
+  - "multilingual"

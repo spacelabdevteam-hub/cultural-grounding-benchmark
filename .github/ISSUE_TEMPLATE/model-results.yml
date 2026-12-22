@@ -1,0 +1,38 @@
+name: Model results / Resultados de un modelo / Resultados de um modelo
+description: Send the results of a model that is not in the table
+title: "[Results] "
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model and exact version / Modelo y versión exacta / Modelo e versão exata
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Benchmark version / Versión del benchmark / Versão do benchmark
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: conditions
+    attributes:
+      label: How was it run? / ¿Cómo se midió? / Como foi medido?
+      description: Service or hardware, date, reasoning setting and any other change. / Servicio o equipo, fecha, nivel de razonamiento y cualquier otro cambio. / Serviço ou equipamento, data, nível de raciocínio e qualquer outra mudança.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: The three breakdown files / Los tres archivos de resultados / Os três arquivos de resultados
+      description: Attach the `*_breakdown.json` files from `results/<model>/`, in a .zip if needed.
+    validations:
+      required: true
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: Conditions / Condiciones / Condições
+      options:
+        - label: The model had no tools, browsing or retrieval. / El modelo no tenía herramientas, internet ni búsqueda. / O modelo não tinha ferramentas, internet nem busca.
+          required: true

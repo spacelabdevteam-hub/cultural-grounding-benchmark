@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: See the questions and answers / Ver las preguntas y respuestas / Ver as perguntas e respostas
+    url: https://huggingface.co/datasets/spacejourney/cultural-grounding-benchmark/viewer
+    about: Look up the item number here before you report it.

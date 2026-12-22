@@ -1,0 +1,4 @@
+kaggle-benchmarks==0.6.3
+openai
+pandas
+pydantic>=2
