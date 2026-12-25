@@ -109,3 +109,12 @@ O Cultural Grounding Benchmark reúne 380 perguntas em espanhol, inglês e portu
 - **Encontrou uma resposta errada?** [Avise aqui](https://github.com/spacelabdevteam-hub/cultural-grounding-benchmark/issues/new/choose) com o número da pergunta e uma fonte. Você pode escrever em português.
 
 É um piloto: nenhum especialista externo o revisou ainda. As perguntas e os resultados completos estão no [Hugging Face](https://huggingface.co/datasets/spacejourney/cultural-grounding-benchmark).
+
+---
+
+## 🔗 Release & Space Journey Open-Data Ecosystem
+
+- **Latest Release:** [v0.1.0 — Pilot (380 Questions · 11 Frontier LLMs)](https://github.com/spacelabdevteam-hub/cultural-grounding-benchmark/releases/tag/v0.1.0)
+- **Official Hugging Face Collection (13 Assets):** [Open Acoustic Telemetry & Contemplative AI Standards](https://huggingface.co/collections/spacejourney/open-acoustic-telemetry-and-contemplative-ai-standards-6af1e2d1b0f697cba8c107c4)
+- **Companion Repositories:** [sensory-impact-score-datasets (v2.0.0)](https://github.com/spacelabdevteam-hub/sensory-impact-score-datasets) · [space-journey-mcp-engine (v2.1.0)](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine)
+- **CERN Zenodo Archival Lineage:** [10.5281/zenodo.22756473](https://doi.org/10.5281/zenodo.22756473)
