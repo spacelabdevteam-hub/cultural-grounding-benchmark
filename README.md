@@ -1,5 +1,7 @@
 # Cultural Grounding Benchmark
 
+🏆 **Live Interactive Leaderboard Space (Gradio 5 + MCP):** [spacejourney/cultural-grounding-leaderboard](https://huggingface.co/spaces/spacejourney/cultural-grounding-leaderboard) · 📈 **[Kaggle 12-LLM EDA Notebook](https://www.kaggle.com/code/spacelabteam/cultural-grounding-benchmark-12-llm-eda)**
+
 The Cultural Grounding Benchmark is a set of 380 questions in Spanish, English and Portuguese that tests whether AI models know where music artists come from, cite the records they are given, and notice heritage stops placed in the wrong city. [Space Journey](https://spacejourney.app) builds it from its open music, radio and travel records. Version 0.1.0 is a pilot.
 
 This repository holds the code, the automatic checks and the corrections. **The questions, the correct answers and the full results are on [Hugging Face](https://huggingface.co/datasets/spacejourney/cultural-grounding-benchmark).**
@@ -110,3 +112,12 @@ O Cultural Grounding Benchmark reúne 380 perguntas em espanhol, inglês e portu
 - **Encontrou uma resposta errada?** [Avise aqui](https://github.com/spacelabdevteam-hub/cultural-grounding-benchmark/issues/new/choose) com o número da pergunta e uma fonte. Você pode escrever em português.
 
 É um piloto: nenhum especialista externo o revisou ainda. As perguntas e os resultados completos estão no [Hugging Face](https://huggingface.co/datasets/spacejourney/cultural-grounding-benchmark).
+
+---
+
+## 🔗 Live Ecosystem & Mirrors
+
+- **Live Leaderboard Space (Gradio 5 + MCP):** [spacejourney/cultural-grounding-leaderboard](https://huggingface.co/spaces/spacejourney/cultural-grounding-leaderboard)
+- **Hugging Face Dataset & 14-Asset Collection:** [spacejourney/cultural-grounding-benchmark](https://huggingface.co/datasets/spacejourney/cultural-grounding-benchmark) · [14-Asset Collection](https://huggingface.co/collections/spacejourney/open-acoustic-telemetry-and-contemplative-ai-standards-6af1e2d1b0f697cba8c107c4)
+- **Kaggle Dataset & 12-LLM EDA Notebook:** [Kaggle Dataset](https://www.kaggle.com/datasets/spacelabteam/cultural-grounding-benchmark) · [12-LLM Exploratory Notebook](https://www.kaggle.com/code/spacelabteam/cultural-grounding-benchmark-12-llm-eda)
+- **Latest Release:** [v0.1.0](https://github.com/spacelabdevteam-hub/cultural-grounding-benchmark/releases/tag/v0.1.0)
