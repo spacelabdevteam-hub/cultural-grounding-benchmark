@@ -1,7 +1,5 @@
 # Cultural Grounding Benchmark
 
-🏆 **Live Interactive Leaderboard Space (Gradio 5 + MCP):** [spacejourney/cultural-grounding-leaderboard](https://huggingface.co/spaces/spacejourney/cultural-grounding-leaderboard)
-
 The Cultural Grounding Benchmark is a set of 380 questions in Spanish, English and Portuguese that tests whether AI models know where music artists come from, cite the records they are given, and notice heritage stops placed in the wrong city. [Space Journey](https://spacejourney.app) builds it from its open music, radio and travel records. Version 0.1.0 is a pilot.
 
 This repository holds the code, the automatic checks and the corrections. **The questions, the correct answers and the full results are on [Hugging Face](https://huggingface.co/datasets/spacejourney/cultural-grounding-benchmark).**
@@ -20,10 +18,10 @@ An item is right or wrong; there is no partial credit. The kinds of failure are 
 
 ## What did the pilot find?
 
-- **Models that lack an answer behave very differently.** Four of the eleven never stated a wrong country as fact. Gemma 4 31B did so for 30.5% of the artists. Claude Haiku 5.5 knew fewer artists than Gemma, but said it did not know for 43.5% and was wrong for 4%.
-- **Citing one record is nearly solved; citing all of them is not.** Models scored 96.7% to 100% when one record was enough, and 56.1% to 100% when the answer needed the complete set.
-- **Every model declined when the records did not hold the answer.** All eleven did so on the 24 questions of that kind.
-- **The route test is too easy for the strongest models.** Seven of the eleven reached 100%.
+- **Models that lack an answer behave very differently.** Four of the twelve never stated a wrong country as fact. Gemma 4 31B did so for 30.5% of the artists (Gemma 4 26B A4B lowered that to 23.0%). Claude Haiku 5.5 knew fewer artists than Gemma, but said it did not know for 43.5% and was wrong for 4%.
+- **Citing one record is nearly solved; citing all of them is not.** Models scored 93.3% to 100% when one record was enough, and 56.1% to 100% when the answer needed the complete set.
+- **Every model declined when the records did not hold the answer.** All twelve did so on the 24 questions of that kind.
+- **The route test is too easy for the strongest models.** Eight of the twelve reached 100% (including the open-weight Gemma 4 26B A4B).
 
 Score = share of items answered correctly, with its 95% interval in brackets. One run per model, December 2026. Differences smaller than the intervals are not a ranking.
 
@@ -33,13 +31,14 @@ Score = share of items answered correctly, with its 95% interval in brackets. On
 | gemini-3.8-flash | 100.0% (98-100) | 98.3% (94-100) | 100.0% (94-100) | Kaggle | model default |
 | claude-opus-5-6 | 95.5% (92-98) | 100.0% (97-100) | 100.0% (94-100) | Space Journey, Claude subscription | medium |
 | claude-sonnet-5-6 | 94.0% (90-97) | 100.0% (97-100) | 100.0% (94-100) | Space Journey, Claude subscription | medium |
-| grok-4.7 | 85.0% (79-89) | 96.7% (92-99) | 100.0% (94-100) | Kaggle | model default |
+| grok-4.7 | 85.0% (79-89) | 97.5% (93-99) | 100.0% (94-100) | Kaggle | model default |
 | deepseek-flash | 93.5% (89-96) | 90.0% (83-94) | 95.0% (86-98) | Space Journey, DeepSeek API | off |
 | gpt-6-luna | 93.5% (89-96) | 81.7% (74-88) | 100.0% (94-100) | Space Journey, ChatGPT subscription | medium |
+| gemma-4-26b-a4b-it | 68.0% (61-74) | 100.0% (97-100) | 100.0% (94-100) | Kaggle | model default |
 | deepseek-v4-pro | 95.0% (91-97) | 75.8% (67-83) | 96.7% (89-99) | Space Journey, DeepSeek API | off |
 | gemma-4-31b-it | 64.5% (58-71) | 100.0% (97-100) | 88.3% (78-94) | Kaggle | model default |
 | claude-haiku-5-5 | 52.5% (46-59) | 100.0% (97-100) | 100.0% (94-100) | Space Journey, Claude subscription | medium |
-| gpt-oss-120b | 48.0% (41-55) | 85.8% (78-91) | 88.3% (78-94) | Kaggle | model default |
+| gpt-oss-120b | 48.0% (41-55) | 87.5% (80-92) | 88.3% (78-94) | Kaggle | model default |
 
 **Where each model was measured.** Rows marked Kaggle ran inside Kaggle. Space Journey ran the others from its own accounts, with the same questions and the same scoring code: Claude and GPT through the Claude Code and Codex apps on its subscriptions, with every tool turned off, and DeepSeek through its API. The models themselves always ran on their provider's servers. An app can add instructions of its own and reasoning settings differ, so the same model may score differently elsewhere. Compare rows with the same conditions first.
 
@@ -96,8 +95,8 @@ Code: [MIT](LICENSE). Questions, answers and results: [CC BY 4.0](https://creati
 
 El Cultural Grounding Benchmark reúne 380 preguntas en español, inglés y portugués que miden si los modelos de IA saben de dónde son los artistas musicales, citan bien los registros que reciben y notan cuándo una parada patrimonial está en la ciudad equivocada. Lo hace [Space Journey](https://spacejourney.app) con sus registros abiertos de música, radio y viajes.
 
-- **Lo que más separa a los modelos:** cuatro de once nunca dieron por cierto un país equivocado; Gemma 4 31B lo hizo con el 30,5 % de los artistas.
-- **Citar un registro es fácil; citarlos todos, no:** entre el 96,7 % y el 100 % de aciertos con uno solo, y entre el 56,1 % y el 100 % con el conjunto completo.
+- **Lo que más separa a los modelos:** cuatro de doce nunca dieron por cierto un país equivocado; Gemma 4 31B lo hizo con el 30,5 % de los artistas (Gemma 4 26B A4B lo bajó al 23,0 %).
+- **Citar un registro es fácil; citarlos todos, no:** entre el 93,3 % y el 100 % de aciertos con uno solo, y entre el 56,1 % y el 100 % con el conjunto completo.
 - **¿Ves una respuesta equivocada?** [Avísanos aquí](https://github.com/spacelabdevteam-hub/cultural-grounding-benchmark/issues/new/choose) con el número de la pregunta y una fuente. Puedes escribir en español.
 
 Es un piloto: ningún experto externo lo ha revisado todavía. Las preguntas y los resultados completos están en [Hugging Face](https://huggingface.co/datasets/spacejourney/cultural-grounding-benchmark).
@@ -106,17 +105,8 @@ Es un piloto: ningún experto externo lo ha revisado todavía. Las preguntas y l
 
 O Cultural Grounding Benchmark reúne 380 perguntas em espanhol, inglês e português que medem se os modelos de IA sabem de onde são os artistas musicais, citam bem os registros que recebem e percebem quando uma parada patrimonial está na cidade errada. É feito pela [Space Journey](https://spacejourney.app) com seus registros abertos de música, rádio e viagens.
 
-- **O que mais separa os modelos:** quatro de onze nunca deram como certo um país errado; o Gemma 4 31B fez isso com 30,5% dos artistas.
-- **Citar um registro é fácil; citar todos, não:** entre 96,7% e 100% de acertos com um só, e entre 56,1% e 100% com o conjunto completo.
+- **O que mais separa os modelos:** quatro de doze nunca deram como certo um país errado; o Gemma 4 31B fez isso com 30,5% dos artistas (o Gemma 4 26B A4B reduziu para 23,0%).
+- **Citar um registro é fácil; citar todos, não:** entre 93,3% e 100% de acertos com um só, e entre 56,1% e 100% com o conjunto completo.
 - **Encontrou uma resposta errada?** [Avise aqui](https://github.com/spacelabdevteam-hub/cultural-grounding-benchmark/issues/new/choose) com o número da pergunta e uma fonte. Você pode escrever em português.
 
 É um piloto: nenhum especialista externo o revisou ainda. As perguntas e os resultados completos estão no [Hugging Face](https://huggingface.co/datasets/spacejourney/cultural-grounding-benchmark).
-
----
-
-## 🔗 Release & Space Journey Open-Data Ecosystem
-
-- **Latest Release:** [v0.1.0 — Pilot (380 Questions · 11 Frontier LLMs)](https://github.com/spacelabdevteam-hub/cultural-grounding-benchmark/releases/tag/v0.1.0)
-- **Official Hugging Face Collection (14 Assets):** [Open Acoustic Telemetry & Contemplative AI Standards](https://huggingface.co/collections/spacejourney/open-acoustic-telemetry-and-contemplative-ai-standards-6af1e2d1b0f697cba8c107c4)
-- **Companion Repositories:** [sensory-impact-score-datasets (v2.0.0)](https://github.com/spacelabdevteam-hub/sensory-impact-score-datasets) · [space-journey-mcp-engine (v2.1.0)](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine)
-- **CERN Zenodo Archival Lineage:** [10.5281/zenodo.22756473](https://doi.org/10.5281/zenodo.22756473)
