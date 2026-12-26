@@ -1,5 +1,7 @@
 # Cultural Grounding Benchmark
 
+🏆 **Live Interactive Leaderboard Space (Gradio 5 + MCP):** [spacejourney/cultural-grounding-leaderboard](https://huggingface.co/spaces/spacejourney/cultural-grounding-leaderboard)
+
 The Cultural Grounding Benchmark is a set of 380 questions in Spanish, English and Portuguese that tests whether AI models know where music artists come from, cite the records they are given, and notice heritage stops placed in the wrong city. [Space Journey](https://spacejourney.app) builds it from its open music, radio and travel records. Version 0.1.0 is a pilot.
 
 This repository holds the code, the automatic checks and the corrections. **The questions, the correct answers and the full results are on [Hugging Face](https://huggingface.co/datasets/spacejourney/cultural-grounding-benchmark).**
@@ -115,6 +117,6 @@ O Cultural Grounding Benchmark reúne 380 perguntas em espanhol, inglês e portu
 ## 🔗 Release & Space Journey Open-Data Ecosystem
 
 - **Latest Release:** [v0.1.0 — Pilot (380 Questions · 11 Frontier LLMs)](https://github.com/spacelabdevteam-hub/cultural-grounding-benchmark/releases/tag/v0.1.0)
-- **Official Hugging Face Collection (13 Assets):** [Open Acoustic Telemetry & Contemplative AI Standards](https://huggingface.co/collections/spacejourney/open-acoustic-telemetry-and-contemplative-ai-standards-6af1e2d1b0f697cba8c107c4)
+- **Official Hugging Face Collection (14 Assets):** [Open Acoustic Telemetry & Contemplative AI Standards](https://huggingface.co/collections/spacejourney/open-acoustic-telemetry-and-contemplative-ai-standards-6af1e2d1b0f697cba8c107c4)
 - **Companion Repositories:** [sensory-impact-score-datasets (v2.0.0)](https://github.com/spacelabdevteam-hub/sensory-impact-score-datasets) · [space-journey-mcp-engine (v2.1.0)](https://github.com/spacelabdevteam-hub/space-journey-mcp-engine)
 - **CERN Zenodo Archival Lineage:** [10.5281/zenodo.22756473](https://doi.org/10.5281/zenodo.22756473)
