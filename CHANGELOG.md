@@ -2,6 +2,10 @@
 
 All notable changes to the **Cultural Grounding Benchmark** are documented in this file.
 
+## 2026-12-29 · qwen3:8b · 380 local evaluations
+
+[Verified Hugging Face release](https://huggingface.co/datasets/spacejourney/cultural-grounding-benchmark/commit/d7dd59d2dbf2bcfc68a4b6d6093f05e2eab94a73) · Question set unchanged (v0.1.0).
+
 ## [0.1.0] - 2026-12-26
 ### Added
 - Pilot release of **380 trilingual evaluation questions (ES / EN / PT)** across 3 tasks: *Living Music Origin* (200), *Cultural Source Citation* (120), and *Heritage Route Integrity* (60).

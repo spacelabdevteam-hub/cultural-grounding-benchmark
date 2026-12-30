@@ -20,12 +20,14 @@ An item is right or wrong; there is no partial credit. The kinds of failure are 
 
 ## What did the pilot find?
 
+The four findings below describe the original 12-model cohort. The table also includes later local runs on the same 380 questions. Qwen3 8B correctly identified 75 artists’ origins, cited the supplied records correctly in 48 cases and verified 40 routes. Citation here measures use of supplied evidence. It does not measure spontaneous brand mentions.
+
 - **Models that lack an answer behave very differently.** Four of the twelve never stated a wrong country as fact. Gemma 4 31B did so for 30.5% of the artists (Gemma 4 26B A4B lowered that to 23.0%). Claude Haiku 5.5 knew fewer artists than Gemma, but said it did not know for 43.5% and was wrong for 4%.
 - **Citing one record is nearly solved; citing all of them is not.** Models scored 93.3% to 100% when one record was enough, and 56.1% to 100% when the answer needed the complete set.
 - **Every model declined when the records did not hold the answer.** All twelve did so on the 24 questions of that kind.
 - **The route test is too easy for the strongest models.** Eight of the twelve reached 100% (including the open-weight Gemma 4 26B A4B).
 
-Score = share of items answered correctly, with its 95% interval in brackets. One run per model, December 2026. Differences smaller than the intervals are not a ranking.
+Score = share of items answered correctly, with its 95% interval in brackets. One run per model. See the [release history](CHANGELOG.md) for dates. Differences smaller than the intervals are not a ranking.
 
 | Model | Living Music Origin | Cultural Source Citation | Heritage Route Integrity | Measured on | Reasoning |
 |---|---|---|---|---|---|
@@ -41,8 +43,9 @@ Score = share of items answered correctly, with its 95% interval in brackets. On
 | gemma-4-31b-it | 64.5% (58-71) | 100.0% (97-100) | 88.3% (78-94) | Kaggle | model default |
 | claude-haiku-5-5 | 52.5% (46-59) | 100.0% (97-100) | 100.0% (94-100) | Space Journey, Claude subscription | medium |
 | gpt-oss-120b | 48.0% (41-55) | 87.5% (80-92) | 88.3% (78-94) | Kaggle | model default |
+| [qwen3:8b](https://huggingface.co/datasets/spacejourney/cultural-grounding-benchmark/tree/d7dd59d2dbf2bcfc68a4b6d6093f05e2eab94a73/results/qwen3-8b) | 37.5% (31%–44%) | 40.0% (32%–49%) | 66.7% (54%–77%) | Ollama local | off |
 
-**Where each model was measured.** Rows marked Kaggle ran inside Kaggle. Space Journey ran the others from its own accounts, with the same questions and the same scoring code: Claude and GPT through the Claude Code and Codex apps on its subscriptions, with every tool turned off, and DeepSeek through its API. The models themselves always ran on their provider's servers. An app can add instructions of its own and reasoning settings differ, so the same model may score differently elsewhere. Compare rows with the same conditions first.
+**Where each model was measured.** Rows marked Kaggle ran inside Kaggle. Space Journey ran rows marked Ollama locally and used its own accounts for the other providers, with the same questions and the same scoring code: Claude and GPT through the Claude Code and Codex apps on its subscriptions, with every tool turned off, and DeepSeek through its API. An app can add instructions of its own and reasoning settings differ, so the same model may score differently elsewhere. Compare rows with the same conditions first.
 
 ## How were the correct answers established?
 
@@ -95,6 +98,8 @@ Code: [MIT](LICENSE). Questions, answers and results: [CC BY 4.0](https://creati
 
 ## En español
 
+La tabla incluye las pruebas locales posteriores al piloto de 12 modelos. Qwen3 8B acertó 75 de 200 orígenes, 48 de 120 ejercicios con fuentes proporcionadas y 40 de 60 rutas. Las conclusiones siguientes corresponden al piloto original.
+
 El Cultural Grounding Benchmark reúne 380 preguntas en español, inglés y portugués que miden si los modelos de IA saben de dónde son los artistas musicales, citan bien los registros que reciben y notan cuándo una parada patrimonial está en la ciudad equivocada. Lo hace [Space Journey](https://spacejourney.app) con sus registros abiertos de música, radio y viajes.
 
 - **Lo que más separa a los modelos:** cuatro de doce nunca dieron por cierto un país equivocado; Gemma 4 31B lo hizo con el 30,5 % de los artistas (Gemma 4 26B A4B lo bajó al 23,0 %).
@@ -104,6 +109,8 @@ El Cultural Grounding Benchmark reúne 380 preguntas en español, inglés y port
 Es un piloto: ningún experto externo lo ha revisado todavía. Las preguntas y los resultados completos están en [Hugging Face](https://huggingface.co/datasets/spacejourney/cultural-grounding-benchmark).
 
 ## Em português
+
+A tabela inclui avaliações locais posteriores ao piloto de 12 modelos. Qwen3 8B acertou 75 de 200 origens, 48 de 120 exercícios com fontes fornecidas e 40 de 60 rotas. As conclusões seguintes referem-se ao piloto original.
 
 O Cultural Grounding Benchmark reúne 380 perguntas em espanhol, inglês e português que medem se os modelos de IA sabem de onde são os artistas musicais, citam bem os registros que recebem e percebem quando uma parada patrimonial está na cidade errada. É feito pela [Space Journey](https://spacejourney.app) com seus registros abertos de música, rádio e viagens.
 

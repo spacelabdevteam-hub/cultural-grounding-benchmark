@@ -62,12 +62,16 @@ order = sorted(models, key=lambda m: -sum(r["score"] for r in models[m].values()
 
 
 WHERE = {"Kaggle": "Kaggle", "codex app": "Space Journey, ChatGPT subscription", "claude app": "Space Journey, Claude subscription",
-         "API": "Space Journey, DeepSeek API"}
+         "Ollama local": "Ollama local", "API": "API"}
 
 
 def how(m):
     run = models[m]["living_music_origin"]["run"]
-    return [WHERE[run.get("access", "API")], run.get("reasoning", "off")]
+    access = run.get("access", "API")
+    label = WHERE.get(access, "Unknown")
+    if access == "API" and m.startswith("deepseek-"):
+        label = "Space Journey, DeepSeek API"
+    return [label, run.get("reasoning", "off")]
 
 
 main = table(["Model", "Living Music Origin", "Cultural Source Citation", "Heritage Route Integrity", "Measured on", "Reasoning"],
@@ -85,11 +89,11 @@ citation = table(["Model"] + [f"{label} (n={sizes[k]['n']})" for k, label in ski
                  [[m] + [cell(models[m]["cultural_source_citation"], "skill", k) for k in skills] for m in order])
 
 text = f"""<!-- results:start (written by build/05_summarize.py) -->
-Score = share of items answered correctly, with its 95% interval in brackets. One run per model, December 2026.
+Score = share of items answered correctly, with its 95% interval in brackets. One run per model. See the [release history](CHANGELOG.md) for dates.
 
 {main}
 
-**Where each model was measured.** Rows marked Kaggle ran inside Kaggle. Space Journey ran the others from its own accounts, with the same questions and the same scoring code: Claude and GPT through the Claude Code and Codex apps on its subscriptions, with every tool turned off, and DeepSeek through its API. The models themselves always ran on their provider's servers. An app can add instructions of its own and reasoning settings differ, so the same model may score differently elsewhere. Compare rows with the same conditions first.
+**Where each model was measured.** Rows marked Kaggle ran inside Kaggle. Space Journey ran rows marked Ollama locally and used its own accounts for the other providers, with the same questions and the same scoring code: Claude and GPT through the Claude Code and Codex apps on its subscriptions, with every tool turned off, and DeepSeek through its API. An app can add instructions of its own and reasoning settings differ, so the same model may score differently elsewhere. Compare rows with the same conditions first.
 
 **Origin, by number of Wikimedia pages about the artist**
 

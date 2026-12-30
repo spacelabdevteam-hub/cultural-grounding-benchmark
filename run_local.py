@@ -167,7 +167,7 @@ for task in args.task or TASKS:
     path = pathlib.Path(f"{task}_breakdown.json")
     data = json.loads(path.read_text(encoding="utf-8"))
     data["run"] = {"model": args.model, "date": time.strftime("%Y-%m-%d"),
-                   "access": f"{args.cli} app" if args.cli else "API", "reasoning": EFFORT if args.cli else "off", "seconds": round(time.time() - start),
+                   "access": f"{args.cli} app" if args.cli else ("Ollama local" if "11434" in args.base_url else "API"), "reasoning": EFFORT if args.cli else "off", "seconds": round(time.time() - start),
                    **{k: usage[k] - before[k] for k in usage}}
     path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
     print("   ", data["run"])
