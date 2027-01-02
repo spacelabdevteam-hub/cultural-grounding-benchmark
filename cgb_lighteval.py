@@ -15,7 +15,9 @@ from lighteval.tasks.requests import Doc, SamplingMethod
 from pydantic import ValidationError
 
 # The registry loads a custom-task file with importlib without adding its directory.
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+repo_dir = str(Path(__file__).resolve().parent)
+if repo_dir not in sys.path:
+    sys.path.insert(0, repo_dir)
 from cgb_core import (  # noqa: E402
     CITATION_PROMPT, ORIGIN_PROMPT, ROUTE_PROMPT, Check, Cited, Origin,
     grade_citation, grade_origin, grade_route,
@@ -57,7 +59,13 @@ def format_doc(row: dict, task_name: str, *, kind: str) -> Doc:
     # Gold metadata is used exclusively by the scorer, never concatenated to query.
     # A blank reference keeps Lighteval's generative logging/get_golds well-defined.
     specific = {name: row[name] for name in fields}
-    specific.update(kind=kind, item_id=row["item_id"], language=language)
+    specific.update(task_kind=kind, item_id=row["item_id"], language=language)
+    if kind == "origin":
+        specific.update(region=row["region"], documentation=row["documentation"])
+    elif kind == "citation":
+        specific.update(item_kind=row["kind"])
+    elif kind == "route":
+        specific.update(city=row["city"], misplaced_count=row["misplaced_count"])
     return Doc(task_name=task_name, query=query, choices=[""], gold_index=0, specific=specific)
 
 
@@ -101,11 +109,14 @@ class CGBMetric(SampleLevelComputation):
     def compute(self, doc: Doc, model_response: ModelResponse, **kwargs):
         if doc.fewshot_samples:
             raise ValueError("CGB scores require zero-shot prompts.")
-        if model_response.truncated_tokens_count:
-            raise RuntimeError("Input was truncated; withhold benchmark score.")
-        if len(model_response.text) != 1:
+        if model_response.truncated_tokens_count < 0:
+            raise RuntimeError("Input truncation status unknown; withhold benchmark score.")
+        if model_response.truncated_tokens_count > 0:
+            raise RuntimeError("Input was truncated or upstream flag is unverified; withhold benchmark score.")
+        texts = model_response.final_text
+        if len(texts) != 1 or len(model_response.text) != 1:
             raise RuntimeError("Expected exactly one completed model response; withhold score.")
-        outcome = grade_response(self.kind, model_response.text[0], doc.specific)
+        outcome = grade_response(self.kind, texts[0], doc.specific)
         correct = float(outcome == "correct")
         return {
             "cgb_accuracy": correct,

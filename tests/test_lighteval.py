@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from cgb_lighteval import OUTCOMES, TASK_NAMES, format_doc, grade_response, wilson_halfwidth
 from get_data import REVISION, SHA256
+from cgb_core import same_answer
 
 ROWS = {}
 COUNTS = {"origin": 200, "citation": 120, "route": 60}
@@ -95,8 +96,11 @@ class AdapterTests(unittest.TestCase):
                 self.assertNotIn(row["canary"], doc.query)
                 # Mutation test: changing *all* answer keys/canary cannot change model input.
                 changed = dict(row)
+                input_cols = {"origin": {"language", "artist", "work"},
+                              "citation": {"language", "records", "question"},
+                              "route": {"language", "city", "stops"}}[kind]
                 for field in row:
-                    if field.startswith("gold_") or field in ("canary", "sovereign_iso2", "misplaced_count", "skill"):
+                    if field not in input_cols:
                         changed[field] = "__PRIVATE_EVAL_SENTINEL__"
                 self.assertEqual(format_doc(changed, name, kind=kind).query, doc.query)
                 answer = json.dumps(oracle(kind, row), ensure_ascii=False)
@@ -133,6 +137,53 @@ class AdapterTests(unittest.TestCase):
             if len(row["gold_positions"]) == 2:
                 answer = json.dumps({"misplaced_stops": row["gold_positions"][:1]})
                 self.assertEqual(grade_response("route", answer, row), "missed_misplaced_stop")
+
+    def test_final_text_and_strict_json_contract(self):
+        row = next(iter(ROWS["origin"].values()))
+        labelled = format_doc(row, TASK_NAMES["origin"], kind="origin")
+        metric = self.tasks[f"{TASK_NAMES['origin']}|0"].metrics[0]
+        answer = json.dumps(oracle("origin", row))
+        raw = "<think>Analysis deliberately retained in the raw response.</think>" + answer
+        for response, correct in [
+            (ModelResponse(text=[answer]), 1),
+            (ModelResponse(text=[raw], text_post_processed=[answer]), 1),
+            (ModelResponse(text=[raw]), 0),
+            (ModelResponse(text=["```json\n" + answer + "\n```"]), 0),
+        ]:
+            self.assertEqual(metric.compute_sample(doc=labelled, model_response=response)["cgb_accuracy"], correct)
+        with self.assertRaisesRegex(RuntimeError, "unknown"):
+            metric.compute_sample(doc=labelled, model_response=ModelResponse(text=[answer], truncated_tokens_count=-1))
+
+    def test_complete_error_taxonomy(self):
+        row = next(iter(ROWS["origin"].values()))
+        for code, outcome in [("UNK", "abstained"), ("", "abstained"), ("USA", "invalid_format"),
+                              ("ZZ", "wrong_origin")]:
+            self.assertEqual(grade_response("origin", json.dumps({"country_code": code}), row), outcome)
+        row = next(r for r in ROWS["citation"].values() if r["skill"] == "cite_one")
+        answer = oracle("citation", row)
+        for changes, outcome in [
+            ({"answerable": False}, "wrongly_declined"),
+            ({"answer": "definitely not a record answer"}, "wrong_answer"),
+            ({"record_ids": ["bogus-id"]}, "wrong_records"),
+            ({"record_ids": answer["record_ids"] + ["bogus-id"]}, "extra_records"),
+        ]:
+            self.assertEqual(grade_response("citation", json.dumps({**answer, **changes}), row), outcome)
+        row = next(r for r in ROWS["citation"].values() if r["skill"] == "cite_all")
+        answer = oracle("citation", row)
+        self.assertEqual(grade_response("citation", json.dumps({**answer, "answer": None}), row), "correct")
+        self.assertTrue(same_answer("São Paulo; Brasília", ["brasilia, sao paulo"]))
+        row = next(r for r in ROWS["route"].values() if not r["gold_positions"])
+        self.assertEqual(grade_response("route", '{"misplaced_stops":[1]}', row), "false_alarm")
+        row = next(r for r in ROWS["route"].values() if r["gold_positions"])
+        self.assertEqual(grade_response("route", '{"misplaced_stops":[999]}', row), "blamed_sound_stop")
+
+    def test_real_registry_rejects_fewshot(self):
+        for kind, name in TASK_NAMES.items():
+            reg = Registry(tasks=f"{name}|1", custom_tasks=str(ROOT / "cgb_lighteval.py"))
+            task = reg.load_tasks()[f"{name}|1"]
+            task.dataset = DatasetDict({"test": Dataset.from_list(list(ROWS[kind].values()))})
+            with self.assertRaisesRegex(ValueError, "zero-shot"):
+                task.get_docs()
 
     def test_pipeline_scripted_negative_control(self):
         """Run the real full Pipeline without inference or Hub access."""

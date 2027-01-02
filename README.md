@@ -76,7 +76,7 @@ To check the scoring itself, run `python tests/test_scoring.py`. It plays script
 
 ### Lighteval adapter (optional)
 
-Evaluate the same 380 frozen questions from Hugging Face using Lighteval 0.13.0, with the original CGB all-or-nothing grading functions, per-task error taxonomy and Wilson 95% half-width. See [the adapter guide](docs/lighteval.md) for setup, task names, reproducibility checks and the differences between runners. No API key or GPU is needed for the scripted software tests.
+Evaluate the same 380 frozen questions from Hugging Face using Lighteval 0.13.0, with the original CGB all-or-nothing grading functions, per-task error taxonomy and Wilson 95% half-width. See [the adapter guide](docs/lighteval.md) for setup, task names, the verified local Transformers runner, reproducibility checks and differences between runners. No API key or GPU is needed for the scripted software tests.
 
 ## Found a wrong answer?
 

@@ -50,4 +50,10 @@ jobs:
       - name: Verify canonical released question hashes
         run: python get_data.py
       - name: Check pinned Hub partitions, grading parity and real scripted pipeline
-        run: python -m unittest discover -s tests -p test_lighteval.py -v
+        run: python -m unittest discover -s tests -p 'test_lighteval*.py' -v
+      - name: Verify the documented Lighteval custom CLI (software fixture only)
+        env:
+          HF_HUB_OFFLINE: "1"
+          HF_DATASETS_OFFLINE: "1"
+        run: |
+          python -m lighteval custom cgb-software-test-not-an-llm tests/scripted_lighteval_model.py "cgb_living_music_origin|0,cgb_cultural_source_citation|0,cgb_heritage_route_integrity|0" --custom-tasks cgb_lighteval.py --output-dir results/lighteval-software-test --no-push-to-hub --no-save-details
