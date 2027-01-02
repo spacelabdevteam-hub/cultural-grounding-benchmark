@@ -5,3 +5,6 @@ results/
 __pycache__/
 .venv/
 .env
+
+.venv-cgb/
+.nltk_data/

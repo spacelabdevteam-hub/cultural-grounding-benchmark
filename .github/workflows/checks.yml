@@ -24,3 +24,30 @@ jobs:
         run: python get_data.py
       - name: Check the data and the scoring
         run: python tests/test_scoring.py
+
+  lighteval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      CGB_TEST_HUB: "1"
+      NLTK_DATA: ${{ runner.temp }}/cgb-nltk
+      HF_HOME: ${{ runner.temp }}/cgb-hf
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-lighteval.txt
+      - name: Install CPU-only Torch and optional evaluator
+        run: |
+          pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-lighteval.txt
+      - name: Prepare upstream Lighteval registry resources
+        run: python -m nltk.downloader -d "$NLTK_DATA" punkt punkt_tab
+      - name: Verify canonical released question hashes
+        run: python get_data.py
+      - name: Check pinned Hub partitions, grading parity and real scripted pipeline
+        run: python -m unittest discover -s tests -p test_lighteval.py -v
