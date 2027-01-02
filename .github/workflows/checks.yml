@@ -32,8 +32,6 @@ jobs:
       HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
       HF_HUB_DISABLE_TELEMETRY: "1"
       CGB_TEST_HUB: "1"
-      NLTK_DATA: ${{ runner.temp }}/cgb-nltk
-      HF_HOME: ${{ runner.temp }}/cgb-hf
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -41,6 +39,9 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements-lighteval.txt
+      - name: Configure isolated runner caches
+        run: |
+          printf 'NLTK_DATA=%s/cgb-nltk\nHF_HOME=%s/cgb-hf\n' "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Install CPU-only Torch and optional evaluator
         run: |
           pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
